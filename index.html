@@ -871,6 +871,7 @@
   .lb-img { max-width: 100%; max-height: 80vh; border-radius: 10px; display: block; border: 1px solid var(--line); }
   .lb-video { width: min(92vw, 1100px); aspect-ratio: 16 / 9; max-height: 80vh; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
   .lb-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .lb-video.lb-post { width: min(92vw, 504px); height: min(85vh, 626px); aspect-ratio: auto; background: #fff; }
   .lb-pdf { width: min(92vw, 900px); height: 85vh; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
   .lb-pdf iframe { width: 100%; height: 100%; border: 0; display: block; }
   #lb3dCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; cursor: grab; touch-action: none; }
@@ -1932,6 +1933,14 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21"/></svg>
               Screenshots · 5
             </button>
+            <a href="assets/project/lawyer/knowledge-base-sources.pdf" class="store-badge" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              Knowledge Base Sources
+            </a>
+            <button class="btn-screenshots" onclick="openLb([{post:'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536845109418565632?collapsed=1'}],0)">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn Post
+            </button>
           </div>
         </div>
       </article>
@@ -2821,9 +2830,10 @@
     const dl   = document.getElementById('lbDl');
     img.style.display = 'none'; vid.style.display = 'none'; pdf.style.display = 'none'; dl.style.display = 'none';
     frame.src = ''; pdfFrame.src = '';
-    if (item && item.video) {
+    if (item && (item.video || item.post)) {
       vid.style.display = 'block';
-      frame.src = item.video;
+      vid.classList.toggle('lb-post', !!item.post);
+      frame.src = item.video || item.post;
     } else if (item && item.pdf) {
       dl.href = item.pdf; dl.style.display = 'inline-flex';
       _openPdf3D(item.pdf);
